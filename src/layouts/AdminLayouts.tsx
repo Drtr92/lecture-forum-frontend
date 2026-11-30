@@ -19,7 +19,7 @@ const AdminSidebar = styled.aside`
 const AdminMain = styled.main`
     flex: 1;
     padding: 32px;
-    overflow: auto;
+    overflow-y: auto;
 `;
 
 const AdminContentInner = styled.div`
@@ -36,7 +36,7 @@ const SidebarHeader = styled(Link)`
     font-size: 20px;
     font-weight: 800;
     color: ${props => props.theme.color.primary};
-    border-bottom: ${props => props.theme.color.divider};
+    border-bottom: 1px solid ${props => props.theme.color.divider};
 `;
 
 const SidebarMenu = styled.nav`
@@ -53,16 +53,16 @@ const MenuItem = styled(Link)`
     padding: 12px 24px;
     font-size: 15px;
     font-weight: 500;
-    color: ${props => props.theme.color.background.default};
+    color: ${props => props.theme.color.text.default};
     transition: all 0.2s;
-    
+
     &:hover {
         background-color: ${props => props.theme.color.background.default};
-        color: ${props=> props.theme.color.primary};
+        color: ${props => props.theme.color.primary};
     }
 `;
 
-function AdminLayouts() {
+function AdminLayout() {
     return (
         <AdminContainer>
             <AdminSidebar>
@@ -91,4 +91,4 @@ function AdminLayouts() {
     );
 }
 
-export  default AdminLayouts;
+export default AdminLayout;
