@@ -5,6 +5,18 @@
 // Enum 타입은 GenderType이라는 객체의 2개의 key(MALE, FEMALE)이 허용되어져 있는 상태
 // 이로써 개발자가 편하게 사용할 수 있는 점은, 자동완성을 지원해줌
 
+export type User = {
+    id: number;
+    createdAt: Date;
+    updatedAt: Date;
+    username: string;
+    nickname: string;
+    email: string;
+    phoneNumber: string;
+    gender: GenderType;
+    role: RoleType;
+};
+
 export const GenderType = {
     MALE: "MALE",
     FEMALE: "FEMALE",
