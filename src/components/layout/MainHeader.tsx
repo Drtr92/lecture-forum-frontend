@@ -62,13 +62,13 @@ function MainHeader() {
                         <>
                             {user && user.role === RoleType.ADMIN && (
                                 <Button color={"primary"} variant={"icon"} as={Link} to={"/admin"}>
-                                <FiSettings size={20}/>
-                                </Button>)
-                            }
+                                    <FiSettings size={20} />
+                                </Button>
+                            )}
                             <Button color={"error"} variant={"contained"} onClick={logout}>
                                 로그아웃
                             </Button>
-                            </>
+                        </>
                     ) : (
                         <>
                             <Button

@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { Link, Outlet } from "react-router";
-import { FiGrid } from "react-icons/fi";
+import { FiGrid, FiHome, FiUser } from "react-icons/fi";
 
 const AdminContainer = styled.div`
     display: flex;
@@ -69,10 +69,17 @@ function AdminLayouts() {
                 <SidebarHeader to={"/admin"}>관리자 센터</SidebarHeader>
                 <SidebarMenu>
                     <MenuItem to={"/admin/category"}>
-                        <FiGrid size={18}>카테고리 관리</FiGrid>
+                        <FiGrid size={18} />
+                        카테고리 관리
                     </MenuItem>
-                    <MenuItem to={""}>유저 관리</MenuItem>
-                    <MenuItem to={""}>서비스로 돌아가기</MenuItem>
+                    <MenuItem to={"/admin/user"}>
+                        <FiUser size={18} />
+                        유저 관리
+                    </MenuItem>
+                    <MenuItem to={"/"}>
+                        <FiHome size={18} />
+                        서비스로 돌아가기
+                    </MenuItem>
                 </SidebarMenu>
             </AdminSidebar>
             <AdminMain>
