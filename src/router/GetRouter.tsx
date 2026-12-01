@@ -32,6 +32,19 @@ const adminLoader = () => {
         alert("관리자만 접근할 수 있는 페이지입니다.");
         return redirect("/");
     }
+
+    return null;
+}
+
+const guestLoader = () => {
+    const { isLoggedIn } = useAuthStore.getState();
+
+    if (isLoggedIn) {
+        return redirect("/");
+    }
+
+    // 로그인이 안 되어져 있다면 통과해야 함
+    return null;
 }
 
 const router = createBrowserRouter([
@@ -42,6 +55,7 @@ const router = createBrowserRouter([
             { index: true, element: <HomePage /> },
             {
                 path: "auth",
+                loader: guestLoader,
                 children: [
                     { path: "signin", element: <SignInPage /> },
                     { path: "signup", element: <SignUpPage /> },
