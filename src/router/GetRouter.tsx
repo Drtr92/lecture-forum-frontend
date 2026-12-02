@@ -3,9 +3,11 @@ import MainLayout from "../layouts/MainLayout.tsx";
 import HomePage from "../pages/HomePage.tsx";
 import SignUpPage from "../pages/auth/signup/SignUpPage.tsx";
 import SignInPage from "../pages/auth/signin/SignInPage.tsx";
-import AdminLayouts from "../layouts/AdminLayouts.tsx";
 import { useAuthStore } from "../store/authStore.ts";
 import { RoleType } from "../types/user.type.ts";
+import AdminCategoryListPage from "../pages/admin/category/AdminCategoryListPage.tsx";
+import AdminCategoryCreatePage from "../pages/admin/category/create/AdminCategoryCreatePage.tsx";
+import AdminLayout from "../layouts/AdminLayout.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -34,7 +36,7 @@ const adminLoader = () => {
     }
 
     return null;
-}
+};
 
 const guestLoader = () => {
     const { isLoggedIn } = useAuthStore.getState();
@@ -45,7 +47,7 @@ const guestLoader = () => {
 
     // 로그인이 안 되어져 있다면 통과해야 함
     return null;
-}
+};
 
 const router = createBrowserRouter([
     {
@@ -65,9 +67,15 @@ const router = createBrowserRouter([
     },
     {
         path: "/admin",
-        loader: adminLoader,     // 이 주소로 들어오면 무조건 이 경비병을 통과해야 돼!
-        element: <AdminLayouts />,
-    }
+        loader: adminLoader, // 이 주소로 들어오면 무조건 이 경비병을 통과해야 돼!
+        element: <AdminLayout />,
+        children: [{ path: "category", children: [
+            { index: true, element: <AdminCategoryListPage /> },
+            { path: "create", element: <AdminCategoryCreatePage/> },
+            {  }
+            ],
+        }],
+    },
 ]);
 
 export default router;
