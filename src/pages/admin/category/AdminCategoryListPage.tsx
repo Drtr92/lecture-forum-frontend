@@ -12,10 +12,10 @@ import {
 } from "../../../styles/AdminStyles.tsx";
 import { useEffect, useState } from "react";
 import { type Category, CategoryState } from "../../../types/category.types.ts";
-import axiosInstance from "../../../api/axiosInstance.ts";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
+import adminCategoryApi from "../../../api/admin/adminCategoryApi.ts";
 
 function AdminCategoryListPage() {
     const [loading, setLoading] = useState(true);
@@ -24,10 +24,10 @@ function AdminCategoryListPage() {
     useEffect(() => {
         const loadCategories = async () => {
             try {
-                const response = await axiosInstance.get("/admin/category");
+                const data = await adminCategoryApi.fetchCategoryList();
                 // axios는 json 가공처리를 자동으로 해준다
                 // axios는 응답 내용 (body)가 response.data에 들어온다
-                setCategories(response.data.data);
+                setCategories(data);
             } catch (error) {
                 console.log(error);
             } finally {
@@ -40,8 +40,12 @@ function AdminCategoryListPage() {
 
     const handleToggleCategoryStatus = async (id: number) => {
         try {
-            e
-        } catch (error) {}
+            const data = await adminCategoryApi.toggleCategoryStatus(id);
+            setCategories(prev => prev.map(item => (item.id === id ? { ...item, status: data.status } : item)));
+
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     return (

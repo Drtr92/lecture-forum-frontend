@@ -15,10 +15,10 @@ import {
     type AdminCreateCategoryInputType,
     adminCreateCategorySchema,
 } from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
-import axiosInstance from "../../../../api/axiosInstance.ts";
 import SelectGroup, {type OptionType} from "../../../../components/common/select/SelectGroup.tsx";
 import {CategoryState} from "../../../../types/category.types.ts";
 import * as axios from "axios";
+import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
 
 function AdminCategoryCreatePage() {
     const navigate = useNavigate();
@@ -39,7 +39,7 @@ function AdminCategoryCreatePage() {
 
     const onSubmit = async (input: AdminCreateCategoryInputType) => {
         try {
-            await axiosInstance.post("/admin/category", input);
+            await adminCategoryApi.createCategory(input);
             navigate("/admin/category");
         } catch (error) {
             if (axios.isAxiosError(error) && error.response?.status === 409) {
