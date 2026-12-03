@@ -31,3 +31,32 @@ export const AdminButtonGroup = styled.div<{ $align: "left" | "right" | "center"
     align-items: center;
     justify-content: ${props => (props.$align === "right" ? "flex-end" : props.$align === "center" ? "center" : "flex-start")};
 `;
+
+export const AdminLoadingText = styled.div`
+    text-align: center;
+    padding: 40px;
+    color: ${props => props.theme.color.text.disabled};
+`;
+
+export const AdminTable = styled.table`
+    width: 100%;
+    border-collapse: collapse;
+`;
+
+export const AdminTh = styled.th<{ $width: string }>`
+    width: ${props => props.$width};
+    text-align: left;
+    padding: 12px 16px;
+    background-color: ${props => props.theme.color.background.default};
+    color: ${props => props.theme.color.text.disabled};
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 2px solid ${props => props.theme.color.divider};
+`;
+
+export const AdminTd = styled.td`
+    padding: 16px;
+    font-size: 14px;
+    border-bottom: 1px solid ${props => props.theme.color.divider}
+    vertical-align: middle;
+`;
