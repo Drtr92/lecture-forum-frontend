@@ -57,6 +57,6 @@ export const AdminTh = styled.th<{ $width: string }>`
 export const AdminTd = styled.td`
     padding: 16px;
     font-size: 14px;
-    border-bottom: 1px solid ${props => props.theme.color.divider}
+    border-bottom: 1px solid ${props => props.theme.color.divider};
     vertical-align: middle;
 `;
