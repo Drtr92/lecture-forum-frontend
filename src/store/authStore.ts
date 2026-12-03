@@ -2,7 +2,6 @@ import type { User } from "../types/user.type.ts";
 import { create } from "zustand/react";
 import { persist } from "zustand/middleware";
 
-
 type AuthState = {
     // 값을 저장하는 프로퍼티
     isLoggedIn: boolean;    // 로그인 됐는지 안됐는지만 알고 싶을 때 사용 할
