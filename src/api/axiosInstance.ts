@@ -44,5 +44,4 @@ api.interceptors.request.use(config => {
         // Digest라고 붙으면, MD5 형식으로 암호화한 값이 들어간다는 의미
     }
     return config;
-
 })
