@@ -23,7 +23,7 @@ const createCategory = async (input: AdminCreateCategoryInputType): Promise<Cate
 // async - await을 쓰거나, then - catch 를 쓴다는건, 이 함수를 실행한 반환값은 비동기함수 의 결과물
 // 비동기 함수를 통해 만들어진 결과물 반환타입에 대해 알려줄 때 Promise<Category>
 const updateCategory = async (id: number, input: AdminEditCategoryInputType): Promise<Category> => {
-    const response = await axiosInstance.patch(`/admin/category${id}`, input);
+    const response = await axiosInstance.patch(`/admin/category/${id}`, input);
     return response.data.data;
 };
 
