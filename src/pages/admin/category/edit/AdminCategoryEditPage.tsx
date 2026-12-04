@@ -22,6 +22,13 @@ import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
 function AdminCategoryEditPage() {
     const navigate = useNavigate();
     const { id } = useParams<{ id: string }>();
+    if (!id) {
+        navigate("/admin/category");
+    }
+    const parseId = Number(id);
+    if (isNaN(parseId)) {
+        navigate("/admin/category");
+    }
 
     // 수정 화면은,
     // 수정하려고 하는 하나의 데이터를 백엔드에게 받아와서 그 내용을 input들에게 넣어줘야 함
@@ -44,13 +51,6 @@ function AdminCategoryEditPage() {
     useEffect(() =>{
         const loadCategory = async () => {
             try {
-                if (!id) {
-                    throw new Error("ID 가 존재하지 않습니다.")
-                }
-                const parseId = Number(id)
-                if (isNaN(parseId)) {
-                    throw new Error ("ID를 변환하는데 실패했습니다.");
-                }
                 const result = await adminCategoryApi.fetchCategoryById(parseId);
                 setValue("name", result.name)
             } catch (error) {
@@ -65,7 +65,7 @@ function AdminCategoryEditPage() {
 
     const onSubmit = async (input: AdminEditCategoryInputType) => {
         try {
-            await
+            await adminCategoryApi.updateCategory(parseId, input)
             navigate("/admin/category");
         } catch (error) {
             if (axios.isAxiosError(error) && error.response?.status === 409) {
