@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { type CreateUserInputType, createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import SelectGroup, { type OptionType } from "../../../components/common/select/SelectGroup.tsx";
-import { GenderType } from "../../../types/user.type.ts";
+import { GenderType } from "../../../type/user.type.ts";
 import Button from "../../../components/common/button/Button.tsx";
 import { useNavigate } from "react-router";
 import axiosInstance from "../../../api/axiosInstance.ts";

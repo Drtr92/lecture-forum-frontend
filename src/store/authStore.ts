@@ -1,4 +1,4 @@
-import type { User } from "../types/user.type.ts";
+import type { User } from "../type/user.type.ts";
 import { create } from "zustand/react";
 import { persist } from "zustand/middleware";
 

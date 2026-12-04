@@ -5,7 +5,7 @@ import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../../store/themeStore.ts";
 import { useAuthStore } from "../../../store/authStore.ts";
-import { RoleType } from "../../../types/user.type.ts";
+import { RoleType } from "../../../type/user.type.ts";
 import { FiSettings } from "react-icons/fi";
 
 const HeaderContainer = styled.header`

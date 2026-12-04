@@ -16,7 +16,7 @@ import {
     adminCreateCategorySchema,
 } from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import SelectGroup, {type OptionType} from "../../../../components/common/select/SelectGroup.tsx";
-import {CategoryState} from "../../../../types/category.types.ts";
+import {CategoryState} from "../../../../type/category.types.ts";
 import * as axios from "axios";
 import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
 

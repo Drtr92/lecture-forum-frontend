@@ -11,7 +11,7 @@ import {
     AdminTitle,
 } from "../../../styles/AdminStyles.tsx";
 import { useEffect, useState } from "react";
-import { type Category, CategoryState } from "../../../types/category.types.ts";
+import { type Category, CategoryState } from "../../../type/category.types.ts";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
