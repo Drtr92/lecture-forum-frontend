@@ -1,0 +1,21 @@
+import axiosInstance from "../axiosInstance.ts";
+import type { User } from "../../type/user.type.ts";
+
+const fetchUserList = async (page: number, size: number): Promise<{
+    page: number;
+    size: number;
+    total: number;
+    list: User[];
+}> => {
+    // axiosInstance.방식(주고, 옵션);
+    const response = await axiosInstance.get(`/admin/user`, { params: { page, size }});
+    return response.data.data;
+};
+
+export default {
+    fetchUserList,
+}
+
+
+
+

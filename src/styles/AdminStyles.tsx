@@ -43,7 +43,7 @@ export const AdminTable = styled.table`
     border-collapse: collapse;
 `;
 
-export const AdminTh = styled.th<{ $width: string }>`
+export const AdminTh = styled.th<{ $width?: string }>`
     width: ${props => props.$width};
     text-align: left;
     padding: 12px 16px;

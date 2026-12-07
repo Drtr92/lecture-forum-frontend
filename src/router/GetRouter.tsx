@@ -9,6 +9,7 @@ import AdminCategoryListPage from "../pages/admin/category/AdminCategoryListPage
 import AdminCategoryCreatePage from "../pages/admin/category/create/AdminCategoryCreatePage.tsx";
 import AdminLayout from "../layouts/AdminLayout.tsx";
 import AdminCategoryEditPage from "../pages/admin/category/edit/AdminCategoryEditPage.tsx";
+import AdminUserListPage from "../pages/admin/user/AdminUserListPage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -70,12 +71,22 @@ const router = createBrowserRouter([
         path: "/admin",
         loader: adminLoader, // 이 주소로 들어오면 무조건 이 경비병을 통과해야 돼!
         element: <AdminLayout />,
-        children: [{ path: "category", children: [
-            { index: true, element: <AdminCategoryListPage /> },
-            { path: "create", element: <AdminCategoryCreatePage /> },
-            { path: "edit/:id", element: <AdminCategoryEditPage /> }
-            ],
-        }],
+        children: [
+            {
+                path: "category",
+                children: [
+                    { index: true, element: <AdminCategoryListPage /> },
+                    { path: "create", element: <AdminCategoryCreatePage /> },
+                    { path: "edit/:id", element: <AdminCategoryEditPage /> },
+                ],
+            },
+            {
+                path: "user",
+                children: [
+                    { index: true, element: <AdminUserListPage /> }
+                ],
+            },
+        ],
     },
 ]);
 

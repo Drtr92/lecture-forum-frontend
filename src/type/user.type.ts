@@ -9,6 +9,7 @@ export type User = {
     id: number;
     createdAt: Date;
     updatedAt: Date;
+    deletedAt: Date | null;
     username: string;
     nickname: string;
     email: string;
