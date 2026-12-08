@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
 type Props = {
     currentPage: number; // 지금 현재 페이지 번호
@@ -25,11 +26,39 @@ function Pagenation({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 
         pageNumber.push(i);
     }
 
-    return <PaginationContainer>
-        {pageNumber.map((item) => (
-            <PageNumButton key={item}>{item}</PageNumButton>
-        ))}
-    </PaginationContainer>;
+    return (
+        <PaginationContainer>
+            {/*
+            button의 onClick이라는 속성은 () => {}, 매개변수가 없는 함수만 바로 받아줄 수 있음
+            우리가 만든 onPageChange 함수는 매개변수에 page: number를 받게끔 만들어져 있음
+            규칙에 맞게 () => {} 를 넣은 다음, 이 함수가 onPageChange(currentPage - 1)를 실행하도록 함
+        */}
+            <ArrowButton
+                disabled={currentPage === 1}
+                onClick={() => {
+                    onPageChange(currentPage - 1);
+                }}>
+                <FiChevronLeft size={18} />
+            </ArrowButton>
+            {pageNumber.map(item => (
+                <PageNumButton
+                    key={item}
+                    $isActive={currentPage === item}
+                    onClick={() => {
+                        onPageChange(item);
+                    }}>
+                    {item}
+                </PageNumButton>
+            ))}
+            <ArrowButton
+                disabled={currentPage === totalPage}
+                onClick={() => {
+                    onPageChange(currentPage + 1);
+                }}>
+                <FiChevronRight size={18} />
+            </ArrowButton>
+        </PaginationContainer>
+    );
 }
 
 export default Pagenation;
@@ -42,7 +71,7 @@ const PaginationContainer = styled.div`
     margin-top: 32px;
 `;
 
-const PageNumButton = styled.button`
+const PageNumButton = styled.button<{ $isActive: boolean }>`
     display: flex;
     justify-content: center;
     align-items: center;
@@ -54,6 +83,46 @@ const PageNumButton = styled.button`
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
-    
-    &:hover {}
+    border: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.divider)};
+    background-color: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.background.paper)};
+    color: ${props => (props.$isActive ? props.theme.color.background.paper : props.theme.color.background.default)};
+
+    &:hover {
+        ${props =>
+            !props.$isActive &&
+            `
+        background-color: ${props.theme.color.background.default};
+        color: ${props.theme.color.primary};
+        `}
+    }
+`;
+
+const ArrowButton = styled.button`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid ${props => props.theme.color.divider};
+    background-color: ${props => props.theme.color.background.paper};
+    color: ${props => props.theme.color.primary};
+
+    &:hover {
+        background-color: ${props => props.theme.color.background.default};
+        color: ${props => props.theme.color.primary};
+    }
+
+    &:disabled {
+        color: ${props => props.theme.color.text.disabled};
+        background-color: ${props => props.theme.color.background.paper};
+        border-color: ${props => props.theme.color.divider};
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
 `;
