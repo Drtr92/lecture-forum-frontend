@@ -25,7 +25,7 @@ import adminUserApi from "../../../../api/admin/adminUserApi.ts";
 function AdminUserUpdatePage() {
     // react-hook-form -> zod schema
     const navigate = useNavigate();
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const { id } = useParams<{ id: string }>();
 
     const {
