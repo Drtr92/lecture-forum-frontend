@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { GenderType, RoleType } from "../../../type/user.type.ts";
 import { phoneRegex } from "../../auth/signUpSchema.ts";
+import { GenderType, RoleType } from "../../../types/user.type.ts";
 
 
 export const adminCreateUserSchema = z.object({

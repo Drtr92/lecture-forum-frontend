@@ -14,7 +14,7 @@ import { useForm } from "react-hook-form";
 import Card from "../../../../components/common/card/Card.tsx";
 import InputGroup from "../../../../components/common/input/InputGroup.tsx";
 import SelectGroup from "../../../../components/common/select/SelectGroup.tsx";
-import { genderOptions, roleOptions } from "../../../../type/user.type.ts";
+import { genderOptions, roleOptions } from "../../../../types/user.type.ts";
 import { AuthRootErrorMessage } from "../../../../styles/AuthStyles.tsx";
 import Button from "../../../../components/common/button/Button.tsx";
 import { Link, useNavigate } from "react-router";

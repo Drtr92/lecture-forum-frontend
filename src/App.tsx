@@ -1,4 +1,4 @@
-import GlobalStyle from "./styles/GlobalStyle.ts";
+import GlobalStyle from "./styles/GlobalStyle.tsx";
 import { ThemeProvider } from "styled-components";
 import { darkTheme, lightTheme } from "./styles/theme.ts";
 import { RouterProvider } from "react-router";

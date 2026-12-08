@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { RoleType, type User } from "../../../type/user.type.ts";
+import { RoleType, type User } from "../../../types/user.type.ts";
 import adminUserApi from "../../../api/admin/adminUserApi.ts";
 import {
     AdminContainer,

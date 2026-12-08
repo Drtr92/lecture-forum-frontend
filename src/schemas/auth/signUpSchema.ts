@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { GenderType } from "../../type/user.type.ts";
+import { GenderType } from "../../types/user.type.ts";
 
 export const phoneRegex = /^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/;
 

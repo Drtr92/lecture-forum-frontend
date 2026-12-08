@@ -1,5 +1,5 @@
 import axiosInstance from "../axiosInstance.ts";
-import type { User } from "../../type/user.type.ts";
+import type { User } from "../../types/user.type.ts";
 import type { AdminCreateUserInputType } from "../../schemas/admin/user/adminCreateUserSchema.ts";
 
 const fetchUserList = async (page: number, size: number): Promise<{
