@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RoleType, type User } from "../../../types/user.type.ts";
 import adminUserApi from "../../../api/admin/adminUserApi.ts";
 import {
+    AdminButtonGroup,
     AdminContainer,
     AdminLoadingText,
     AdminPageHeader,
@@ -15,6 +16,7 @@ import { Link, useSearchParams } from "react-router";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
+import { FiEdit } from "react-icons/fi";
 
 function AdminUserListPage() {
     // 목록을 출력해야되는 임무
@@ -116,22 +118,36 @@ function AdminUserListPage() {
                                         </Badge>
                                     </AdminTd>
                                     <AdminTd>
-                                        <Badge
-                                            color={
-                                                item.deletedAt ? "default" : "warning"
-                                            }>
+                                        <Badge color={item.deletedAt ? "default" : "warning"}>
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
                                     </AdminTd>
-                                    <AdminTd>{new Date(item.createdAt).toLocaleDateString()}</AdminTd>
-                                    <AdminTd>기능</AdminTd>
+                                    <AdminTd>
+                                        {new Date(item.createdAt).toLocaleDateString()}
+                                    </AdminTd>
+                                    <AdminTd>
+                                        <AdminButtonGroup $align={"left"}>
+                                            <Button
+                                                color={"primary"}
+                                                variant={"icon"}
+                                                as={Link}
+                                                to={`/admin/user/${item.id}`}>
+                                                <FiEdit size={18} />
+                                            </Button>
+                                        </AdminButtonGroup>
+                                    </AdminTd>
                                 </tr>
                             ))}
                         </tbody>
                     </AdminTable>
                 )}
             </Card>
-            <Pagination currentPage={page} totalPage={totalPage} maxVisiblePages={11} onPageChange={handlePageChange}/>
+            <Pagination
+                currentPage={page}
+                totalPage={totalPage}
+                maxVisiblePages={11}
+                onPageChange={handlePageChange}
+            />
         </AdminContainer>
     );
 }
