@@ -6,7 +6,6 @@ import { phoneRegex } from "../../auth/signUpSchema.ts";
 export const adminCreateUserSchema = z.object({
     username: z.string().min(4, "아이디는 4자 이상 입력해주세요."),
     password: z.string().min(6, "비밀번호는 6자 이상 입력해주세요."),
-    confirmPassword: z.string().min(1, "비밀번호 확인을 입력해주세요."), // 비밀번호와 같은지는 다른 조건으로 처리하고
     nickname: z
         .string()
         .min(2, "닉네임은 2글자 이상 입력해주세요.")

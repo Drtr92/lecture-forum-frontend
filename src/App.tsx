@@ -3,7 +3,7 @@ import { ThemeProvider } from "styled-components";
 import { darkTheme, lightTheme } from "./styles/theme.ts";
 import { RouterProvider } from "react-router";
 import GetRouter from "./router/GetRouter.tsx";
-import { useThemeStore } from "./store/themeStore.ts";
+import { useThemeStore } from "./stores/themeStore.ts";
 
 function App() {
     const { theme } = useThemeStore();

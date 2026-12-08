@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
     type AdminCreateUserInputType,
     adminCreateUserSchema,
-} from "../../../../schemas/admin/user/AdminCreateUserSchema.ts";
+} from "../../../../schemas/admin/user/adminCreateUserSchema.ts";
 import {
     AdminButtonGroup,
     AdminContainer,
@@ -77,6 +77,7 @@ function AdminUserCreatePage() {
                     <InputGroup
                         label={"비밀번호"}
                         id={"password"}
+                        type={"password"}
                         errorMessage={errors.password?.message}
                         registerObj={register("password")}
                         placeholder={"6자 이상 필요"}

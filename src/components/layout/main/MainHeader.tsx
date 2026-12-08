@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import { IoIosChatbubbles } from "react-icons/io";
 import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
-import { useThemeStore } from "../../../store/themeStore.ts";
-import { useAuthStore } from "../../../store/authStore.ts";
-import { RoleType } from "../../../type/user.type.ts";
+import { useThemeStore } from "../../../stores/themeStore.ts";
+import { useAuthStore } from "../../../stores/authStore.ts";
 import { FiSettings } from "react-icons/fi";
+import { RoleType } from "../../../types/user.type.ts";
 
 const HeaderContainer = styled.header`
     width: 100%;

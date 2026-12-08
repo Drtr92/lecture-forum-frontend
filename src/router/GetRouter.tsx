@@ -3,7 +3,7 @@ import MainLayout from "../layouts/MainLayout.tsx";
 import HomePage from "../pages/HomePage.tsx";
 import SignUpPage from "../pages/auth/signup/SignUpPage.tsx";
 import SignInPage from "../pages/auth/signin/SignInPage.tsx";
-import { useAuthStore } from "../store/authStore.ts";
+import { useAuthStore } from "../stores/authStore.ts";
 import { RoleType } from "../type/user.type.ts";
 import AdminCategoryListPage from "../pages/admin/category/AdminCategoryListPage.tsx";
 import AdminCategoryCreatePage from "../pages/admin/category/create/AdminCategoryCreatePage.tsx";

@@ -8,7 +8,7 @@ type Props = {
     maxVisiblePages?: number; // 화면에 몇 개 버튼을 배치할지
 };
 
-function Pagenation({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 }: Props) {
+function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 }: Props) {
     if (totalPage <= 1) {
         return null;
     }
@@ -61,7 +61,7 @@ function Pagenation({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 
     );
 }
 
-export default Pagenation;
+export default Pagination;
 
 const PaginationContainer = styled.div`
     display: flex;

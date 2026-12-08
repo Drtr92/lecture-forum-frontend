@@ -38,8 +38,8 @@ export const RoleType = {
 } as const;
 
 export const roleOptions: OptionType[] = [
-    { text: "유저", value: RoleType.USER },
     { text: "관리자", value: RoleType.ADMIN },
+    { text: "사용자", value: RoleType.USER },
 ];
 
 export type RoleType = (typeof RoleType)[keyof typeof RoleType];

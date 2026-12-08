@@ -1,5 +1,5 @@
 import * as axios from "axios";
-import {useAuthStore} from "../store/authStore.ts";
+import {useAuthStore} from "../stores/authStore.ts";
 
 // 환경변수 라는건 프로그램 바깥의 파일임 <- 프로그램 실행 자체와는 관련 없음
 // 환경변수에서 불러오는 값은 string | undefined

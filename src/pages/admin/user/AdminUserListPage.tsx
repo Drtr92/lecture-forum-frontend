@@ -14,7 +14,7 @@ import Button from "../../../components/common/button/Button.tsx";
 import { Link, useSearchParams } from "react-router";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
-import Pagenation from "../../../components/common/pagenation/Pagenation.tsx";
+import Pagination from "../../../components/common/pagination/Pagination.tsx";
 
 function AdminUserListPage() {
     // 목록을 출력해야되는 임무
@@ -131,7 +131,7 @@ function AdminUserListPage() {
                     </AdminTable>
                 )}
             </Card>
-            <Pagenation currentPage={page} totalPage={totalPage} maxVisiblePages={11} onPageChange={handlePageChange}/>
+            <Pagination currentPage={page} totalPage={totalPage} maxVisiblePages={11} onPageChange={handlePageChange}/>
         </AdminContainer>
     );
 }
