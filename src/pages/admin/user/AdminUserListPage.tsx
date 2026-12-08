@@ -62,9 +62,10 @@ function AdminUserListPage() {
         // page가 바뀜으로 인해, table 표를 다시 그렸는데, 스크롤바가 안 올라간다
         // 사용자의 스크롤을 이동시키는 명령 => 브라우저에게 명령을 내리는건 window에 들어있음
         window.scrollTo({ top: 0, behavior: "smooth" });
-
-        loadList().then(() => {});
-    }, [page, loadList]);
+        // eslint-disable-next-line
+        void loadList();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [page]);
 
     // 페이지 번호(매개변수)를 통해 page 라는 쿼리스트링 값을 변화시키는 핸들러
     const handlePageChange = (page: number) => {
@@ -138,7 +139,7 @@ function AdminUserListPage() {
                                         </Badge>
                                     </AdminTd>
                                     <AdminTd>
-                                        <Badge color={item.deletedAt ? "default" : "warning"}>
+                                        <Badge color={item.deletedAt ? "default" : "success"}>
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
                                     </AdminTd>
@@ -146,7 +147,7 @@ function AdminUserListPage() {
                                         {new Date(item.createdAt).toLocaleDateString()}
                                     </AdminTd>
                                     <AdminTd>
-                                        <AdminButtonGroup $align={"left"}>
+                                        <AdminButtonGroup $align={"center"}>
                                             <Button
                                                 color={"primary"}
                                                 variant={"icon"}
