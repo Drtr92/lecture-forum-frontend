@@ -5,6 +5,8 @@
 // Enum 타입은 GenderType이라는 객체의 2개의 key(MALE, FEMALE)이 허용되어져 있는 상태
 // 이로써 개발자가 편하게 사용할 수 있는 점은, 자동완성을 지원해줌
 
+import type { OptionType } from "../components/common/select/SelectGroup.tsx";
+
 export type User = {
     id: number;
     createdAt: Date;
@@ -25,10 +27,19 @@ export const GenderType = {
 
 export type GenderType = (typeof GenderType)[keyof typeof GenderType];
 
+export const genderOptions: OptionType[] = [
+    { text: "남자", value: GenderType.MALE },
+    { text: "여자", value: GenderType.FEMALE },
+];
 
 export const RoleType = {
     USER: "USER",
     ADMIN: "ADMIN",
 } as const;
+
+export const roleOptions: OptionType[] = [
+    { text: "유저", value: RoleType.USER },
+    { text: "관리자", value: RoleType.ADMIN },
+];
 
 export type RoleType = (typeof RoleType)[keyof typeof RoleType];

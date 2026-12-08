@@ -9,7 +9,7 @@ type Props = {
     padding?: string;
 };
 
-function Card({ children, padding }: Props) {
+function Card({ children, padding = "32px" }: Props) {
     return <StyledCard $padding={padding}>{children}</StyledCard>;
 }
 
