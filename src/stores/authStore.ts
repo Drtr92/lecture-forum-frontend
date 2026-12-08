@@ -1,6 +1,6 @@
-import type { User } from "../type/user.type.ts";
 import { create } from "zustand/react";
 import { persist } from "zustand/middleware";
+import type { User } from "../types/user.type.ts";
 
 type AuthState = {
     // 값을 저장하는 프로퍼티

@@ -16,9 +16,9 @@ import {
     adminCreateCategorySchema,
 } from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import SelectGroup, {type OptionType} from "../../../../components/common/select/SelectGroup.tsx";
-import {CategoryState} from "../../../../type/category.types.ts";
 import * as axios from "axios";
 import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
+import { CategoryState } from "../../../../types/category.type.ts";
 
 function AdminCategoryCreatePage() {
     const navigate = useNavigate();
