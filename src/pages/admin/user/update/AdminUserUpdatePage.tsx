@@ -24,9 +24,9 @@ import adminUserApi from "../../../../api/admin/adminUserApi.ts";
 
 function AdminUserUpdatePage() {
     // react-hook-form -> zod schema
-    const [loading, setLoading] = useState<boolean>(true);
-    const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
+    const { id } = useParams<{ id: string }>();
 
     const {
         register,
@@ -44,15 +44,16 @@ function AdminUserUpdatePage() {
             try {
                 const parseId = Number(id);
                 if (isNaN(parseId)) {
-                    throw new Error("ID 오류");
+                    throw new Error("ID오류");
                 }
+
                 const user = await adminUserApi.fetchUserById(parseId);
                 setValues({
                     nickname: user.nickname,
                     email: user.email,
                     phoneNumber: user.phoneNumber,
                     gender: user.gender,
-                    role: user.role
+                    role: user.role,
                 });
             } catch (error) {
                 console.log(error);
@@ -62,8 +63,9 @@ function AdminUserUpdatePage() {
                 setLoading(false);
             }
         };
+
         loadUser().then(() => {});
-    },[]);
+    }, []);
 
     const onSubmit = async (input: AdminUpdateUserInputType) => {
         try {
@@ -75,14 +77,22 @@ function AdminUserUpdatePage() {
                 ...etc,
                 password: prevPW !== "" ? prevPW : undefined,
             };
-            await adminUserApi.updateUser(Number(id), sendData);
+            const user = await adminUserApi.updateUser(Number(id), sendData);
             alert("사용자 정보 수정이 완료되었습니다.");
-            navigate("/admin/user");
+            // setValue("password", "");   // 업데이트가 끝났으니, 지금 입력된 것들이 최신이라고 치고 진행
+            setValues({
+                password: "",
+                nickname: user.nickname,
+                email: user.email,
+                phoneNumber: user.phoneNumber,
+                gender: user.gender,
+                role: user.role,
+            });
         } catch (error) {
-        console.log(error);
-        setError("root",{ message: "사용자 정보 수정 중 오류가 발생하였습니다."});
+            console.log(error);
+            setError("root", { message: "사용자 정보 수정이 실패 되었습니다." });
         }
-    }
+    };
 
     return (
         <AdminContainer>
@@ -98,10 +108,10 @@ function AdminUserUpdatePage() {
                         <InputGroup
                             label={"비밀번호"}
                             id={"password"}
-                            type={"password"}
                             errorMessage={errors.password?.message}
                             registerObj={register("password")}
                             placeholder={"6자 이상 필요"}
+                            type={"password"}
                         />
                         <InputGroup
                             label={"닉네임"}
@@ -125,31 +135,32 @@ function AdminUserUpdatePage() {
                             type={"tel"}
                         />
                         <SelectGroup
+                            options={genderOptions}
                             label={"성별"}
                             id={"gender"}
                             errorMessage={errors.gender?.message}
                             registerObj={register("gender")}
-                            options={genderOptions}
                         />
                         <SelectGroup
+                            options={roleOptions}
                             label={"종류"}
                             id={"role"}
                             errorMessage={errors.role?.message}
                             registerObj={register("role")}
-                            options={roleOptions}
                         />
 
                         {errors.root && (
                             <AuthRootErrorMessage>{errors.root.message}</AuthRootErrorMessage>
                         )}
+
                         <AdminButtonGroup $align={"right"}>
                             <Button color={"primary"} variant={"text"} as={Link} to={"/admin/user"}>
                                 취소
                             </Button>
                             <Button
-                                type={"submit"}
                                 color={"success"}
                                 variant={"contained"}
+                                type={"submit"}
                                 disabled={isSubmitting}>
                                 등록
                             </Button>

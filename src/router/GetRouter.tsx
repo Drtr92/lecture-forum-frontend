@@ -30,7 +30,7 @@ const adminLoader = () => {
         alert("로그인이 필요합니다.");
 
         // 여기는 컴포넌트가 아님. useNavigate도 못 씀 (useNavigate는 프로그램이 그대로인 상황에 이동)
-        // 컴포넌트가 아닌 함수에서 사용자를 강제 이동 시키는 명령어 자바스크립트 내장함수 redirect()
+        // 컴포넌트가 아닌 함수에서 사용자를 강제 이동 시키는 명령어 react-router 내장함수 redirect()
         return redirect("/auth/signin");
     }
 

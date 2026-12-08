@@ -29,11 +29,17 @@ const updateUser = async (id: number, input: AdminUpdateUserInputType) => {
     return response.data.data;
 }
 
+const deleteUser = async (id: number): Promise<User> => {
+    const response = await axiosInstance.delete(`/admin/user/${id}`);
+    return response.data.data;
+}
+
 export default {
     fetchUserList,
     createUser,
     fetchUserById,
     updateUser,
+    deleteUser,
 };
 
 
