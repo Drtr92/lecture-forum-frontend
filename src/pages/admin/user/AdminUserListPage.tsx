@@ -85,7 +85,7 @@ function AdminUserListPage() {
 
             // 화면 갱신을 해주기 위한 방법이 AdminCategoryListPage에 있는 것 처럼 두 가지 방법이 있음
             // 화면 갱신을 위해 백앤드에게 다시 목록을 요청하고 그려줄 것
-            loadList().then(() => {});
+            void loadList();
         } catch (error) {
             console.log(error);
             alert("사용자 탈퇴가 정상적으로 이루어지지 않았습니다.");

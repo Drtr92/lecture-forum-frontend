@@ -7,6 +7,9 @@ import { useThemeStore } from "../../../stores/themeStore.ts";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import { FiSettings } from "react-icons/fi";
 import { RoleType } from "../../../types/user.type.ts";
+import { useEffect, useState } from "react";
+import type { Category } from "../../../types/category.type.ts";
+import categoryApi from "../../../api/user/categoryApi.ts";
 
 const HeaderContainer = styled.header`
     width: 100%;
@@ -31,7 +34,26 @@ const Logo = styled(Link)`
     gap: 8px;
     font-size: 24px;
     font-weight: 800;
+    margin-right: 60px;
     color: ${props => props.theme.color.primary};
+`;
+
+const Nav = styled.nav`
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex: 1;
+`;
+
+const NavItem = styled(Link)`
+    font-size: 16px;
+    font-weight: 600;
+    color: ${props => props.theme.color.text.default};
+    transition: all 0.3s;
+    
+    &:hover {
+        color: ${props => props.theme.color.primary};
+    }
 `;
 
 const NavGroup = styled.nav`
@@ -44,6 +66,22 @@ function MainHeader() {
     const { theme, onChangeTheme } = useThemeStore();
     const { isLoggedIn, logout, user } = useAuthStore();
 
+    const [list, setList] = useState<Category[]>([]);
+    // 지금까지 했었던 loading state는 필수적으로 처리해야되는 건 아님.
+    // 사용자에게 '불러오는 중'을 표기하기 위해서 있었던 state
+
+    useEffect(() => {
+        const loadList = async () => {
+            try {
+                const result = await categoryApi.fetchCategoryList();
+                setList(result);
+            } catch (error) {
+                console.log(error);
+            }
+        };
+        loadList().then(() => {});
+    },[]);
+
     return (
         <HeaderContainer>
             <HeaderInner>
@@ -51,6 +89,15 @@ function MainHeader() {
                     <IoIosChatbubbles size={28} />
                     톡앤톡스
                 </Logo>
+
+                <Nav>
+                    {list.map((item) => (
+                        <NavItem key={item.id} to={`/category/${item.id}`}>
+                            {item.name}
+                        </NavItem>
+                    ))}
+                </Nav>
+
                 <NavGroup>
                     <Button
                         color={theme === "light" ? "warning" : "info"}
