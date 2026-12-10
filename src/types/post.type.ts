@@ -13,8 +13,9 @@ export type Post = {
     user?: {
         id: number;
         nickname: string;
-    }
+    };
     category?: {
         id: number;
-    }
+        name: string;
+    };
 };
