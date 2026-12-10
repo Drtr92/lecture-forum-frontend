@@ -10,4 +10,11 @@ export type Post = {
     option2Text: string | null;
     userId: number;
     categoryId: number;
+    user?: {
+        id: number;
+        nickname: string;
+    }
+    category?: {
+        id: number;
+    }
 };

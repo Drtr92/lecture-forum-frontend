@@ -65,3 +65,56 @@ export const VoteFieldsFlex = styled.div`
     gap: 32px;
     width: 100%;
 `;
+
+export const BoardWrapper = styled.div`
+    background-color: ${props => props.theme.color.background.paper};
+    border: 1px solid ${props => props.theme.color.divider};
+    border-radius: 8px;
+    overflow: hidden;
+`;
+
+export const BoardTable = styled.table`
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+        background-color: ${props => props.theme.color.background.default};
+        border-bottom: 1px solid ${props => props.theme.color.divider};
+    }
+
+    tbody tr {
+        border-bottom: 1px solid ${props => props.theme.color.divider};
+        transition: all 0.2s;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background-color: ${props => props.theme.color.background.default};
+        }
+    }
+`;
+
+export const BoardTh = styled.th<{ $width?: string }>`
+    width: ${props => props.$width || "auto"};
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: ${props => props.theme.color.text.disabled};
+    text-align: center;
+`;
+
+export const BoardTd = styled.td<{ $align?: "left" | "center" | "right" }>`
+    padding: 16px;
+    font-size: 15px;
+    text-align: ${props => props.$align || "center"};
+
+    &.title-cell {
+        // 이 td 태그이면서, (and) title-cell라는 클래스가 적용되어져 있으면
+        text-align: left;
+    }
+
+    &:hover {
+    } //이 td 태그이면서, (and) 마우스 오버 중이면 이 CSS를 적용한다
+`;
