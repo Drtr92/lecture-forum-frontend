@@ -4,7 +4,7 @@ import { PostContainer, PostPageHeader, PostTitle } from "../../styles/PostStyle
 
 
 function PostListPage() {
-    // /categoryId/:id
+    // /category/:id
     const { id: categoryId } = useParams<{ id: string }>();
 
     return (

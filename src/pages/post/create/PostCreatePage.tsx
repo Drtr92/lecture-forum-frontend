@@ -1,8 +1,8 @@
+import { useForm } from "react-hook-form";
 import {
     type CreatePostInputType,
     createPostSchema,
 } from "../../../schemas/post/createPostSchema.ts";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, useParams } from "react-router";
 import { useEffect } from "react";
@@ -12,7 +12,7 @@ import {
     PostContainer,
     PostPageHeader,
     PostTitle,
-    VoteFieldFlex,
+    VoteFieldsFlex,
     VoteSectionDescription,
     VoteSectionTitle,
 } from "../../../styles/PostStyles.tsx";
@@ -24,7 +24,7 @@ import Button from "../../../components/common/button/Button.tsx";
 import postApi from "../../../api/user/postApi.ts";
 
 function PostCreatePage() {
-    // 이 게시판을 통해 사용자가 글을 남기면 자동으로 '경제(id:1)'라는 카테고리에 등록된 게시글이 되어야 함
+    // 이 게시판을 통해 사용자가 글을 남기면 자동으로 '정치(id:1)'라는 카테고리에 등록된 게시글이 되어야 함
     const { categoryId } = useParams<{ categoryId: string }>();
     // 주소에 존재하는 categoryId의 값을 꺼내오는 타이밍이 존재
     const navigate = useNavigate();
@@ -39,12 +39,11 @@ function PostCreatePage() {
         mode: "onBlur",
     });
 
-    // 초기 렌더링이 끝난 후에 주소에서 가져온 categoryId 값을 react-hook-form에게 넣어주도록 함
+    // 초기렌더링이 끝난 후에 주소에서 가져온 categoryId 값을 react-hook-form에게 넣어주도록 함
     useEffect(() => {
         if (categoryId) {
             setValue("categoryId", Number(categoryId));
         }
-        //eslint-disable-next-line
     }, [categoryId]);
 
     const onSubmit = async (input: CreatePostInputType) => {
@@ -52,7 +51,7 @@ function PostCreatePage() {
             await postApi.createPost(input);
             // 1. 사용자를 게시글 목록으로 이동
             // 2. 이렇게 등록된 글의 상세 페이지로 이동
-            navigate(`/categorie/${categoryId}`);
+            navigate(`/category/${categoryId}`);
         } catch (error) {
             console.log(error);
             alert("게시글 등록에 실패했습니다.");
@@ -75,7 +74,7 @@ function PostCreatePage() {
                     registerObj={register("title")}
                 />
                 <TextareaGroup
-                    label={"주제 발제(본문)"}
+                    label={"주제 발제 (본문)"}
                     id={"content"}
                     placeholder={
                         "자신의 의견을 지지해줄 근거와 함께 토론 주제를 상세히 작성해주세요."
@@ -87,37 +86,38 @@ function PostCreatePage() {
 
                 <VoteSectionTitle>
                     <GiCrossedSwords size={18} />
-                    투표설정 <small>(선택사항)</small>
+                    투표 설정 <small>(선택사항)</small>
                 </VoteSectionTitle>
                 <VoteSectionDescription>
                     항목을 입력하면 상세 페이지에 실시간 투표 선택지가 생성됩니다.
                 </VoteSectionDescription>
-                <VoteFieldFlex>
+                <VoteFieldsFlex>
                     <InputGroup
                         label={"1번 선택지 항목"}
                         id={"option1Text"}
                         placeholder={"예시) 평생 짜장면 먹기"}
-                        registerObj={register("option2Text")}
+                        registerObj={register("option1Text")}
                     />
                     <InputGroup
-                        label={"1번 선택지 항목"}
-                        id={"option1Text"}
-                        placeholder={"예시) 평생 짜장면 먹기"}
+                        label={"2번 선택지 항목"}
+                        id={"option2Text"}
+                        placeholder={"예시) 평생 짬뽕 먹기"}
                         registerObj={register("option2Text")}
                     />
-                    <AdminButtonGroup $align={"right"}>
-                        <Button color={"primary"} variant={"text"} onClick={() => navigate(-1)}>
-                            취소
-                        </Button>
-                        <Button
-                            color={"primary"}
-                            variant={"contained"}
-                            type={"submit"}
-                            disabled={isSubmitting}>
-                            등록
-                        </Button>
-                    </AdminButtonGroup>
-                </VoteFieldFlex>
+                </VoteFieldsFlex>
+
+                <AdminButtonGroup $align={"right"}>
+                    <Button color={"primary"} variant={"text"} onClick={() => navigate(-1)}>
+                        취소
+                    </Button>
+                    <Button
+                        color={"primary"}
+                        variant={"contained"}
+                        type={"submit"}
+                        disabled={isSubmitting}>
+                        등록
+                    </Button>
+                </AdminButtonGroup>
             </FormWrapper>
         </PostContainer>
     );

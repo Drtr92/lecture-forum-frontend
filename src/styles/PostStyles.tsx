@@ -43,11 +43,11 @@ export const FormDivider = styled.hr`
 export const VoteSectionTitle = styled.h3`
     font-size: 18px;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: -15px;
     display: flex;
     align-items: center;
     gap: 10px;
-    
+
     small {
         font-size: 13px;
         font-weight: 400;
@@ -60,9 +60,8 @@ export const VoteSectionDescription = styled.p`
     color: ${props => props.theme.color.secondary};
 `;
 
-export const VoteFieldFlex = styled.div`
+export const VoteFieldsFlex = styled.div`
     display: flex;
     gap: 32px;
-    flex-wrap: wrap;
     width: 100%;
 `;
