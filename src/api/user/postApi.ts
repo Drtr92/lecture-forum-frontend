@@ -30,9 +30,15 @@ const updatePost = async(id: number, input: UpdatePostInputType): Promise<Post> 
     return response.data.data;
 }
 
+const deletePost = async(id: number): Promise<Post> => {
+    const response = await axiosInstance.delete(`/post/${id}`);
+    return response.data.data;
+}
+
 export default {
     createPost,
     fetchPostList,
     fetchPostById,
     updatePost,
+    deletePost,
 };
