@@ -2,6 +2,9 @@ import axiosInstance from "../axiosInstance.ts";
 import type { CreatePostInputType } from "../../schemas/post/createPostSchema.ts";
 import type { Post } from "../../types/post.type.ts";
 import type { PaginationResponseType } from "../../types/common.type.ts";
+import type {
+    UpdatePostInputType,
+} from "../../schemas/post/UpdatePostSchema.ts";
 
 const createPost = async (input: CreatePostInputType): Promise<Post> => {
     const response = await axiosInstance.post("/post", input);
@@ -22,8 +25,14 @@ const fetchPostById = async(id: number): Promise<Post> => {
     return response.data.data;
 }
 
+const updatePost = async(id: number, input: UpdatePostInputType): Promise<Post> => {
+    const response = await axiosInstance.patch(`/post/${id}`, input);
+    return response.data.data;
+}
+
 export default {
     createPost,
     fetchPostList,
     fetchPostById,
+    updatePost,
 };

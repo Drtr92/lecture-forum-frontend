@@ -72,7 +72,7 @@ function PostDetailPage() {
                     </Button>
                     {user?.id === post.userId && (
                         <>
-                            <Button color={"warning"} variant={"contained"}>
+                            <Button color={"warning"} variant={"contained"} onClick={() => navigate(`/post/update/${post.id}`)}>
                                 수정
                             </Button>
                             <Button color={"error"} variant={"contained"}>
