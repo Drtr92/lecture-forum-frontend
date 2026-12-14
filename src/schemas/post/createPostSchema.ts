@@ -26,7 +26,7 @@ export const createPostSchema = z
         data => {
             const hasOpt1 = !!data.option1Text?.trim();
             const hasOpt2 = !!data.option2Text?.trim();
-            return hasOpt1 && hasOpt2;
+            return hasOpt1 === hasOpt2;
         },
         {
             path: ["root"],
