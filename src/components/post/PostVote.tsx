@@ -23,7 +23,7 @@ function PostVote({ post }: Props) {
     return (
         <BattleGround>
             <BattleTitle>
-                <GiCrossedSwords size={24} color={"EF4444"} />
+                <GiCrossedSwords size={24} color={"#EF4444"} />
                 당신의 선택은?
             </BattleTitle>
 
