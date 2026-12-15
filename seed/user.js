@@ -27,7 +27,7 @@ async function generateUsers(count) {
                 password: "password123",
                 nickname: `유저_${unique}`,
                 email: `user_${unique}@test.com`,
-                phonNumber: "010-1234-5678",
+                phoneNumber: "010-1234-5678",
                 gender: "MALE",
                 role: "USER",
             };
