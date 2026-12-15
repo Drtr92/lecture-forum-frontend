@@ -213,3 +213,72 @@ export const VoteCard = styled.button<{ $color: string }>`
         color: ${props => props.theme.color.text.disabled};
     }
 `;
+
+export const ResultSection = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+`;
+
+export const ResultBarWrapper = styled.div`
+    display: flex;
+    width: 100%;
+    height: 60px;
+    border-radius: 30px;
+    overflow: hidden;
+    background-color: ${props => props.theme.color.divider};
+`;
+
+export const ResultBar = styled.div<{ $width: string, $color: string }>`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    transition: width 1s;
+    overflow: hidden;
+    white-space: nowrap;
+    width: ${props => props.$width};
+    background-color: ${props => props.$color};
+    
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .percent {
+        font-size: 18px;
+    }
+`;
+
+export const ResultText = styled.p`
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: ${props => props.theme.color.secondary};
+`;
+
+export const RevoteButton = styled.button`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 16px auto 0 auto;
+    padding: 8px 16px;
+    font-weight: 600;
+    color: ${props => props.theme.color.secondary};
+    background-color: transparent;
+    border: ${props => props.theme.color.divider};
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    
+    &:hover {
+        background-color: ${props => props.theme.color.background.default};
+        border-color: ${props => props.theme.color.divider};
+        color: ${props => props.theme.color.text.disabled};
+    }
+`;
