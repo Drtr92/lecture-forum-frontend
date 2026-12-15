@@ -24,19 +24,21 @@ function PostDetailPage() {
     const [post, setPost] = useState<Post | null>(null);
     const [vote, setVote] = useState<Vote | null>(null);
 
+    const loadPost = async () => {
+        const parseId = Number(id);
+        if (isNaN(parseId)) return;
+        try {
+            const result = await postApi.fetchPostById(parseId);
+            setPost(result.post);
+            setVote(result.vote);
+        } catch (error) {
+            console.error(error);
+            alert("게시글을 불러오는데 실패했습니다.");
+        }
+    };
+
     useEffect(() => {
-        const loadPost = async () => {
-            const parseId = Number(id);
-            if (isNaN(parseId)) return;
-            try {
-                const result = await postApi.fetchPostById(parseId);
-                setPost(result.post);
-                setVote(result.vote);
-            } catch (error) {
-                console.error(error);
-                alert("게시글을 불러오는데 실패했습니다.");
-            }
-        };
+
         loadPost().then(() => {});
     }, [id]);
 
@@ -82,7 +84,7 @@ function PostDetailPage() {
                 </DetailHeader>
                 <DetailContent>{post.content}</DetailContent>
 
-                {post.option1Text && <PostVote post={post} vote={vote}/>}
+                {post.option1Text && <PostVote post={post} vote={vote} loadPost={loadPost} />}
 
                 <AdminButtonGroup $align={"right"}>
                     <Button

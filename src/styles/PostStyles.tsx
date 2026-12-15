@@ -31,13 +31,13 @@ export const PostInfo = styled.div`
     align-items: center;
     font-size: 14px;
     color: ${props => props.theme.color.text.disabled};
-    
+
     .left-info {
         display: flex;
         gap: 16px;
         align-items: center;
     }
-    
+
     .right-info {
         display: flex;
         gap: 16px;
@@ -49,7 +49,7 @@ export const DetailContent = styled.div`
     font-size: 16px;
     line-height: 1.6;
     min-height: 100px;
-    white-space: pre-wrap;  // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리 
+    white-space: pre-wrap; // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
 `;
 
 export const DetailWrapper = styled.div`
@@ -198,16 +198,16 @@ export const VoteCard = styled.button<{ $color: string }>`
     align-items: center;
     gap: 16px;
     color: ${props => props.theme.color.text.default};
-    
+
     svg {
         color: ${props => props.$color};
     }
-    
+
     h3 {
         font-size: 20px;
         font-weight: 700;
     }
-    
+
     p {
         font-size: 14px;
         color: ${props => props.theme.color.text.disabled};
@@ -229,26 +229,26 @@ export const ResultBarWrapper = styled.div`
     background-color: ${props => props.theme.color.divider};
 `;
 
-export const ResultBar = styled.div<{ $width: string, $color: string }>`
+export const ResultBar = styled.div<{ $width: string; $color: string }>`
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 20px;
     color: #ffffff;
-    font-size: 15px;
     font-weight: 700;
+    font-size: 15px;
     transition: width 1s;
     overflow: hidden;
-    white-space: nowrap;
+    white-space: nowrap; // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
     width: ${props => props.$width};
     background-color: ${props => props.$color};
-    
+
     .label {
         display: flex;
         align-items: center;
         gap: 8px;
     }
-    
+
     .percent {
         font-size: 18px;
     }
@@ -271,14 +271,14 @@ export const RevoteButton = styled.button`
     font-weight: 600;
     color: ${props => props.theme.color.secondary};
     background-color: transparent;
-    border: ${props => props.theme.color.divider};
+    border: 1px solid ${props => props.theme.color.divider};
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.3s;
-    
+
     &:hover {
         background-color: ${props => props.theme.color.background.default};
-        border-color: ${props => props.theme.color.divider};
-        color: ${props => props.theme.color.text.disabled};
+        border-color: ${props => props.theme.color.secondary};
+        color: ${props => props.theme.color.text.default};
     }
 `;
