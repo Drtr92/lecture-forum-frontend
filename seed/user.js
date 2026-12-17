@@ -22,6 +22,7 @@ async function generateUsers(count) {
             // random 사용하는 방법
             // Math.random() : 랜덤한 숫자를 만드는 메서드
             // .toString(숫자) : 숫자 진법을 통해 string으로 변환함  => 36진법은 0~9, a~z까지 사용 가능
+            // const unique = Date.now(),toString().slice(-4)
             const unique = Math.random().toString(36).slice(-5);
 
             const dummyData = {

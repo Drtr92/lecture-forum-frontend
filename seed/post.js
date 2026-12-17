@@ -63,6 +63,7 @@ const mockPostList = [
 
 const CATEGORY_LIST_URL = BASE_URL + "/category";
 
+// Category[]
 async function fetchCategories() {
     try {
         // axios는 백엔드에서 실패코드 (400번대, 500번대) 를 주면 바로 catch로 가지만,
