@@ -109,7 +109,7 @@ function PostDetailPage() {
                     )}
                 </AdminButtonGroup>
 
-                <PostReply PostId={post.id}/>
+                <PostReply postId={post.id}/>
             </DetailWrapper>
         </PostContainer>
     );
