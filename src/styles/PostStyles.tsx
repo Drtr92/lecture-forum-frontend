@@ -160,7 +160,7 @@ export const BoardTd = styled.td<{ $align?: "left" | "center" | "right" }>`
 `;
 
 export const BattleGround = styled.div`
-    margin-top: 60px;
+    margin: 60px 0 30px;
     padding: 32px;
     background-color: ${props => props.theme.color.background.default};
     border-radius: 12px;

@@ -6,9 +6,10 @@ type Props = {
     totalPage: number; // 전체 페이지 매수
     onPageChange: (page: number) => void; // 버튼을 눌렀을 때 발동해야 되는 함수
     maxVisiblePages?: number; // 화면에 몇 개 버튼을 배치할지
+    small?: boolean;
 };
 
-function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 }: Props) {
+function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5, small }: Props) {
     if (totalPage <= 1) {
         return null;
     }
@@ -37,7 +38,9 @@ function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 
                 disabled={currentPage === 1}
                 onClick={() => {
                     onPageChange(currentPage - 1);
-                }}>
+                }}
+                $small={small}
+            >
                 <FiChevronLeft size={18} />
             </ArrowButton>
             {pageNumber.map(item => (
@@ -46,7 +49,8 @@ function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 
                     $isActive={currentPage === item}
                     onClick={() => {
                         onPageChange(item);
-                    }}>
+                    }}
+                    $small={small}>
                     {item}
                 </PageNumButton>
             ))}
@@ -54,7 +58,9 @@ function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5 
                 disabled={currentPage === totalPage}
                 onClick={() => {
                     onPageChange(currentPage + 1);
-                }}>
+                }}
+                $small={small}
+            >
                 <FiChevronRight size={18} />
             </ArrowButton>
         </PaginationContainer>
@@ -71,16 +77,16 @@ const PaginationContainer = styled.div`
     margin-top: 32px;
 `;
 
-const PageNumButton = styled.button<{ $isActive: boolean }>`
+const PageNumButton = styled.button<{ $isActive: boolean, $small?: boolean }>`
     display: flex;
     justify-content: center;
     align-items: center;
-    min-width: 36px;
-    height: 36px;
+    min-width: ${props => (props.$small ? "24px" : "36px")};
+    height: ${props => (props.$small ? "24px" : "36px")};
     padding: 0 6px;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: ${props => (props.$small ? "50%" : "6px")};
     cursor: pointer;
     transition: all 0.2s;
     border: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.divider)};
@@ -97,16 +103,16 @@ const PageNumButton = styled.button<{ $isActive: boolean }>`
     }
 `;
 
-const ArrowButton = styled.button`
+const ArrowButton = styled.button<{ $small?: boolean }>`
     display: flex;
     justify-content: center;
     align-items: center;
-    min-width: 36px;
-    height: 36px;
+    min-width: ${props => (props.$small ? "24px" : "36px")};
+    height: ${props => (props.$small ? "24px" : "36px")};
     padding: 0 6px;
     font-size: 14px;
     font-weight: 600;
-    border-radius: 6px;
+    border-radius: ${props => (props.$small ? "50%" : "6px")};
     cursor: pointer;
     transition: all 0.2s;
     border: 1px solid ${props => props.theme.color.divider};
