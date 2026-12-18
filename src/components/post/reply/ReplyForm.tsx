@@ -23,6 +23,7 @@ function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Pr
         register,
         handleSubmit,
         setValue,
+        reset,
         formState: { errors, isSubmitting },
     } = useForm<ReplyInputType>({
         resolver: zodResolver(replySchema),
@@ -45,13 +46,14 @@ function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Pr
 
     const onSubmit = async (data: ReplyInputType) => {
         try {
-            if (isEditing && reply) {
+            if (isEditing && reply && setIsEditing) {
                 // true일 경우
                 await replyApi.updateReply(reply.id, data);
-                setIsEditing?.(false);
+                setIsEditing(false);
 
             } else {
                 await replyApi.createReply(postId, data);
+                reset();
             }
             await loadReplyList();
         } catch (error) {

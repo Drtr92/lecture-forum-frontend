@@ -50,7 +50,12 @@ function PostReply({ postId }: Props) {
             <ReplyList>
                 {list.length === 0 && <EmptyMessage>등록된 댓글이 없습니다.</EmptyMessage>}
                 {list.map(item => (
-                    <ReplyItem item={item} loadReplyList={loadReplyList} postId={postId}/>
+                    <ReplyItem
+                        item={item}
+                        loadReplyList={loadReplyList}
+                        postId={postId}
+                        key={item.id}
+                    />
                 ))}
             </ReplyList>
         </ReplyContainer>
