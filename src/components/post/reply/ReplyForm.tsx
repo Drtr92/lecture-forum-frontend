@@ -13,7 +13,7 @@ type Props = {
     loadReplyList: () => Promise<void>;
     isEditing?: boolean;
     reply?: Reply;
-    setIsEditing: Dispatch<SetStateAction<boolean>>;
+    setIsEditing?: Dispatch<SetStateAction<boolean>>;
 };
 
 function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Props) {
@@ -48,7 +48,7 @@ function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Pr
             if (isEditing && reply) {
                 // true일 경우
                 await replyApi.updateReply(reply.id, data);
-                setIsEditing(false);
+                setIsEditing?.(false);
 
             } else {
                 await replyApi.createReply(postId, data);
