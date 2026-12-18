@@ -81,7 +81,11 @@ function PostListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>{item.title} {item._count && `댓글 수(${item._count.replies}) / 투표 수(${item._count.votes})`}</Link>
+                                    <Link to={`/post/${item.id}`}>
+                                        {item.title}{" "}
+                                        {item._count &&
+                                            `(${item._count.votes})투 / (${item._count.replies})댓`}
+                                    </Link>
                                 </BoardTd>
                                 <BoardTd>{item.user && item.user.nickname}</BoardTd>
                                 <BoardTd>
