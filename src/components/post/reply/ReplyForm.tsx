@@ -5,33 +5,60 @@ import { StyledReplyForm } from "../../../styles/replyStyles.tsx";
 import TextareaGroup from "../../common/textarea/TextareaGroup.tsx";
 import Button from "../../common/button/Button.tsx";
 import replyApi from "../../../api/user/replyApi.ts";
+import type { Reply } from "../../../types/reply.type.ts";
+import { type Dispatch, type SetStateAction, useEffect } from "react";
 
 type Props = {
     postId: number;
     loadReplyList: () => Promise<void>;
+    isEditing?: boolean;
+    reply?: Reply;
+    setIsEditing: Dispatch<SetStateAction<boolean>>;
 };
 
-function ReplyForm({ postId, loadReplyList }: Props) {
+function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Props) {
     // 댓글 등록을 이 안에서 구현할텐데 필요한 값은 postId가 필요함
 
     const {
         register,
         handleSubmit,
+        setValue,
         formState: { errors, isSubmitting },
     } = useForm<ReplyInputType>({
         resolver: zodResolver(replySchema),
         mode: "onBlur",
     });
 
+    // 컴포넌트와 함수의 차이 (Props의 약점)
+    // 컴포넌트는 하나의 매개변수에 객체로 만들어진 Props를 전달해주고,
+    // 함수는 여러개의 매개변수에 각각의 값을 직접 전달해줌
+    // + 리액트 엔진은 Props를 지속적으로 감시하는 기능을 걸어주고 있다
+
+    // 리액트에서 컴포넌트를 화면에 출력 해줄 때에는 타이밍의 문제가 생김
+    //      => 리액트의 생명주기
+
+    useEffect(() => {
+        if (isEditing && reply) {
+            setValue("content", reply.content);
+        }
+    },[isEditing, reply, setValue]);
+
     const onSubmit = async (data: ReplyInputType) => {
         try {
-            await replyApi.createReply(postId, data);
+            if (isEditing && reply) {
+                // true일 경우
+                await replyApi.updateReply(reply.id, data);
+                setIsEditing(false);
+
+            } else {
+                await replyApi.createReply(postId, data);
+            }
             await loadReplyList();
         } catch (error) {
             alert("댓글 등록 중 오류가 발생했습니다.");
             console.log(error);
         }
-    }
+    };
 
     return (
         <StyledReplyForm onSubmit={handleSubmit(onSubmit)}>
@@ -44,7 +71,7 @@ function ReplyForm({ postId, loadReplyList }: Props) {
                 />
             </div>
             <Button color={"primary"} variant={"contained"} disabled={isSubmitting}>
-                저장
+                {isEditing ? "수정" : "저장"}
             </Button>
         </StyledReplyForm>
     );

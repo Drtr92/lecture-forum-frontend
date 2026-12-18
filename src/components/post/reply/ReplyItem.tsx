@@ -3,14 +3,18 @@ import { ReplyContent, ReplyHeader, StyledReplyItem } from "../../../styles/repl
 import { useAuthStore } from "../../../stores/authStore.ts";
 import Button from "../../common/button/Button.tsx";
 import replyApi from "../../../api/user/replyApi.ts";
+import { useState } from "react";
+import ReplyForm from "./ReplyForm.tsx";
 
 type Props = {
+    postId: number;
     item: Reply;
     loadReplyList: () => Promise<void>;
 };
 
-function ReplyItem({ item, loadReplyList }: Props) {
+function ReplyItem({ item, loadReplyList, postId }: Props) {
     const { user } = useAuthStore();
+    const [isEditing, setIsEditing] = useState(false);
 
     const handleDelete = async () => {
         try {
@@ -22,7 +26,7 @@ function ReplyItem({ item, loadReplyList }: Props) {
             alert("댓글 삭제가 실패되었습니다.");
             console.log(error);
         }
-    }
+    };
 
     return (
         <StyledReplyItem>
@@ -41,8 +45,11 @@ function ReplyItem({ item, loadReplyList }: Props) {
                 </div>
                 {item.user.id === user?.id && (
                     <div style={{ display: "flex", gap: "6px" }}>
-                        <Button color={"warning"} variant={"text"}>
-                            수정
+                        <Button
+                            color={"warning"}
+                            variant={"text"}
+                            onClick={() => setIsEditing(!isEditing)}>
+                            {isEditing ? "취소" : "수정"}
                         </Button>
                         <Button color={"error"} variant={"text"} onClick={handleDelete}>
                             삭제
@@ -50,7 +57,19 @@ function ReplyItem({ item, loadReplyList }: Props) {
                     </div>
                 )}
             </ReplyHeader>
-            <ReplyContent>{item.content}</ReplyContent>
+            <ReplyContent>
+                {isEditing ? (
+                    <ReplyForm
+                        loadReplyList={loadReplyList}
+                        postId={postId}
+                        isEditing={isEditing}
+                        reply={item}
+                        setIsEditing={setIsEditing}
+                    />
+                ) : (
+                    <ReplyContent>{item.content}</ReplyContent>
+                )}
+            </ReplyContent>
         </StyledReplyItem>
     );
 }
