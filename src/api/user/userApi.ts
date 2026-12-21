@@ -1,7 +1,7 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { User } from "../../types/user.type.ts";
 import type { UpdateUserInputType } from "../../schemas/user/updateUserSchemas.ts";
-import type { UpdatePasswordInputType } from "../../schemas/user/updatePasswordShema.ts";
+import type { UpdatePasswordInputType } from "../../schemas/user/updatePasswordSchema.ts";
 
 const getMe = async ():Promise<User> => {
     const response = await axiosInstance.get("/user");

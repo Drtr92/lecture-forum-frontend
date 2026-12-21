@@ -14,7 +14,7 @@ import { isAxiosError } from "axios";
 import {
     type UpdatePasswordInputType,
     updatePasswordSchema,
-} from "../../../schemas/user/updatePasswordShema.ts";
+} from "../../../schemas/user/updatePasswordSchema.ts";
 
 function MypageUpdatePasswordPage() {
     const {
