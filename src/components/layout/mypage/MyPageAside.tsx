@@ -34,12 +34,12 @@ export default MyPageAside;
 const MyPageSidebar = styled.aside`
     width: 240px;
     background-color: ${props => props.theme.color.background.paper};
-    border: ${props => props.theme.color.divider};
+    border: 1px solid ${props => props.theme.color.divider};
     display: flex;
     flex-direction: column;
 `;
 
-const SidebarHeader = styled(Link)`
+const SidebarHeader = styled.div`
     height: 64px;
     display: flex;
     align-items: center;

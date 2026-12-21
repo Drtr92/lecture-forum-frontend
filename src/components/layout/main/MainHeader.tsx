@@ -5,7 +5,7 @@ import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
 import { useThemeStore } from "../../../stores/themeStore.ts";
 import { useAuthStore } from "../../../stores/authStore.ts";
-import { FiSettings } from "react-icons/fi";
+import { FiSettings, FiUser } from "react-icons/fi";
 import { RoleType } from "../../../types/user.type.ts";
 import { useEffect, useState } from "react";
 import type { Category } from "../../../types/category.type.ts";
@@ -105,9 +105,12 @@ function MainHeader() {
                         onClick={onChangeTheme}>
                         {theme === "light" ? <IoSunny size={20} /> : <IoMoon size={20} />}
                     </Button>
-                    {isLoggedIn ? (
+                    {isLoggedIn && user ? (
                         <>
-                            {user && user.role === RoleType.ADMIN && (
+                            <Button color={"primary"} variant={"icon"} as={Link} to={"/mypage/update-user"}>
+                                <FiUser size={20} />
+                            </Button>
+                            {user.role === RoleType.ADMIN && (
                                 <Button color={"primary"} variant={"icon"} as={Link} to={"/admin"}>
                                     <FiSettings size={20} />
                                 </Button>
