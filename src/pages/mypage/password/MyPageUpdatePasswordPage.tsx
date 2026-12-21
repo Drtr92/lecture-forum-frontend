@@ -1,7 +1,3 @@
-import {
-    type UpdatePasswordInputType,
-    updatePasswordShema,
-} from "../../../schemas/user/updatePasswordShema.ts";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -11,22 +7,28 @@ import {
     PostTitle,
 } from "../../../styles/PostStyles.tsx";
 import InputGroup from "../../../components/common/input/InputGroup.tsx";
-import userApi from "../../../api/user/userApi.ts";
+import { AdminButtonGroup } from "../../../styles/AdminStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
+import userApi from "../../../api/user/userApi.ts";
 import { isAxiosError } from "axios";
+import {
+    type UpdatePasswordInputType,
+    updatePasswordSchema,
+} from "../../../schemas/user/updatePasswordShema.ts";
 
-function MyPageUpdatePasswordPage() {
+function MypageUpdatePasswordPage() {
     const {
         register,
         handleSubmit,
-        reset,  // 기본값으로 변경
+        reset, // 기본값으로 변경
+        // setValues,    // 내가 원하는 값으로 변경
         formState: { errors, isSubmitting },
     } = useForm<UpdatePasswordInputType>({
-        resolver: zodResolver(updatePasswordShema),
+        resolver: zodResolver(updatePasswordSchema),
         mode: "onBlur",
     });
 
-    const onSubmit =async (input: UpdatePasswordInputType) => {
+    const onSubmit = async (input: UpdatePasswordInputType) => {
         try {
             const { prevPassword, nextPassword } = input;
             const data = { prevPassword, nextPassword };
@@ -72,19 +74,22 @@ function MyPageUpdatePasswordPage() {
                     label={"변경할 비밀번호 확인"}
                     id={"confirmPassword"}
                     type={"password"}
-                    placeholder={"변경할 비밀번호를 다시 한 번 확인해주세요."}
+                    placeholder={"변경할 비밀번호를 다시 한 번 입력해주세요."}
                     errorMessage={errors.confirmPassword?.message}
                     registerObj={register("confirmPassword")}
                 />
-                <Button
-                    color={"success"}
-                    variant={"contained"}
-                    type={"submit"}
-                    disabled={isSubmitting}>
-                    수정
-                </Button>
+                <AdminButtonGroup $align={"right"}>
+                    <Button
+                        color={"success"}
+                        variant={"contained"}
+                        disabled={isSubmitting}
+                        type={"submit"}>
+                        변경
+                    </Button>
+                </AdminButtonGroup>
             </FormWrapper>
         </PostContainer>
     );
 }
-export default MyPageUpdatePasswordPage;
+
+export default MypageUpdatePasswordPage;
