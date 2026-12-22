@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import {
     type UpdateUserInputType,
     updateUserSchema,
-} from "../../../schemas/user/updateUserSchemas.ts";
+} from "../../../schemas/user/updateUserSchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import userApi from "../../../api/user/userApi.ts";
