@@ -1,9 +1,9 @@
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
     type InquiryAnswerInputType,
     inquiryAnswerSchema,
 } from "../../schemas/inquiry/InquiryAnswerSchema.ts";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { AdminButtonGroup, AdminForm } from "../../styles/AdminStyles.tsx";
 import TextareaGroup from "../common/textarea/TextareaGroup.tsx";
 import Button from "../common/button/Button.tsx";
@@ -16,6 +16,8 @@ type Props = {
 };
 
 function AdminInquiryAnswerForm({ inquiry, loadInquiry }: Props) {
+    // 답변을 입력받아서 백엔드에게 저장 요청을 하는 컴포넌트
+
     const {
         register,
         handleSubmit,
@@ -42,17 +44,17 @@ function AdminInquiryAnswerForm({ inquiry, loadInquiry }: Props) {
                 label={"관리자 답변 작성"}
                 placeholder={"사용자에게 전달할 답변을 상세히 작성해주세요."}
                 errorMessage={errors.answer?.message}
-                registerObj={register("answer")}>
-                <AdminButtonGroup $align={"right"}>
-                    <Button
-                        color={"success"}
-                        variant={"contained"}
-                        type={"submit"}
-                        disabled={isSubmitting}>
-                        답변등록
-                    </Button>
-                </AdminButtonGroup>
-            </TextareaGroup>
+                registerObj={register("answer")}
+            />
+            <AdminButtonGroup $align={"right"}>
+                <Button
+                    color={"success"}
+                    variant={"contained"}
+                    type={"submit"}
+                    disabled={isSubmitting}>
+                    답변 등록
+                </Button>
+            </AdminButtonGroup>
         </AdminForm>
     );
 }

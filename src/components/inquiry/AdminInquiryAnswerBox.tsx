@@ -2,11 +2,11 @@ import { AnswerBox, AnswerHeader } from "../../styles/inquiryStyles.tsx";
 import { DetailContent } from "../../styles/PostStyles.tsx";
 import type { Inquiry } from "../../types/inquiry.type.ts";
 
-type Props ={
-    inquiry: Inquiry
-}
+type Props = {
+    inquiry: Inquiry;
+};
 
-function AdminInquiryAnswerBox({ inquiry }:Props) {
+function AdminInquiryAnswerBox({ inquiry }: Props) {
     return (
         <AnswerBox>
             <AnswerHeader>
