@@ -24,6 +24,7 @@ import InquiryCreatePage from "../pages/mypage/inquiry/create/InquiryCreatePage.
 import InquiryDetailPage from "../pages/mypage/inquiry/detail/InquiryDetailPage.tsx";
 import InquiryUpdatePage from "../pages/mypage/inquiry/update/InquiryUpdatePage.tsx";
 import AdminInquiryListPage from "../pages/admin/inquiry/AdminInquiryListPage.tsx";
+import AdminInquiryDetailPage from "../pages/admin/inquiry/AdminInquiryDetailPage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -147,6 +148,7 @@ const router = createBrowserRouter([
                 path: "inquiry",
                 children: [
                     { index: true, element: <AdminInquiryListPage /> },
+                    { path: ":inquiryId", element: <AdminInquiryDetailPage />}
                 ]
             },
         ],

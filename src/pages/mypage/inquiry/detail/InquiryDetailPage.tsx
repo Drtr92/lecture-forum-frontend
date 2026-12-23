@@ -34,8 +34,6 @@ function InquiryDetailPage() {
         loadInquiry().then(() => {});
     }, [id]);
 
-    if (!inquiry) return null;
-
     const onDelete = async () => {
         if (!confirm("이 문의를 정말로 지우시겠습니까?")) return;
 
@@ -47,6 +45,8 @@ function InquiryDetailPage() {
             alert("문의글 삭제가 실패되었습니다.");
         }
     };
+
+    if (!inquiry) return null;
 
     return (
         <PostContainer>
