@@ -91,7 +91,7 @@ const PageNumButton = styled.button<{ $isActive: boolean, $small?: boolean }>`
     transition: all 0.2s;
     border: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.divider)};
     background-color: ${props => (props.$isActive ? props.theme.color.primary : props.theme.color.background.paper)};
-    color: ${props => (props.$isActive ? props.theme.color.background.paper : props.theme.color.background.default)};
+    color: ${props => (props.$isActive ? props.theme.color.background.paper : props.theme.color.text.default  )};
 
     &:hover {
         ${props =>

@@ -49,7 +49,7 @@ function AdminAside() {
         { path: "/admin/category", label: "카테고리 관리", icon: <FiGrid size={18} /> },
         { path: "/admin/user", label: "유저 관리", icon: <FiUser size={18} /> },
         { path: "/admin/notice", label: "공지사항 관리", icon: <FiBell size={18} /> },
-        { path: "/admin/category", label: "1:1 문의 관리", icon: <FiMessageSquare size={18} /> },
+        { path: "/admin/inquiry", label: "1:1 문의 관리", icon: <FiMessageSquare size={18} /> },
         { path: "/", label: "서비스로 돌아가기", icon: <FiHome size={18} /> },
     ];
 
