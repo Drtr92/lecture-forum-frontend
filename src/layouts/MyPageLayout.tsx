@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import MyPageAside from "../../components/layout/mypage/MyPageAside";
+import MyPageAside from "../components/layout/mypage/MyPageAside.tsx";
 import { Outlet } from "react-router";
 
 function MyPageLayout() {

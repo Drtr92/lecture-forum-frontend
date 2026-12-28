@@ -16,7 +16,7 @@ import PostListPage from "../pages/post/PostListPage.tsx";
 import PostCreatePage from "../pages/post/create/PostCreatePage.tsx";
 import PostDetailPage from "../pages/post/detail/PostDetailPage.tsx";
 import PostUpdatePage from "../pages/post/update/PostUpdatePage.tsx";
-import MyPageLayout from "../layouts/mypage/MyPageLayout.tsx";
+import MyPageLayout from "../layouts/MyPageLayout.tsx";
 import MyPageUpdateUser from "../pages/mypage/update/MypageUpdateUser.tsx";
 import MyPageUpdatePasswordPage from "../pages/mypage/password/MyPageUpdatePasswordPage.tsx";
 import InquiryListPage from "../pages/mypage/inquiry/InquiryListPage.tsx";
