@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { type ReplyInputType, replySchema } from "../../../schemas/reply/replySchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { StyledReplyForm } from "../../../styles/replyStyles.tsx";
+import { StyledReplyForm } from "../../../styles/ReplyStyles.tsx";
 import TextareaGroup from "../../common/textarea/TextareaGroup.tsx";
 import Button from "../../common/button/Button.tsx";
 import replyApi from "../../../api/user/replyApi.ts";

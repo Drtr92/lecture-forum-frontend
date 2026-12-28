@@ -1,5 +1,5 @@
 import type { Reply } from "../../../types/reply.type.ts";
-import { ReplyContent, ReplyHeader, StyledReplyItem } from "../../../styles/replyStyles.tsx";
+import { ReplyContent, ReplyHeader, StyledReplyItem } from "../../../styles/ReplyStyles.tsx";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import Button from "../../common/button/Button.tsx";
 import replyApi from "../../../api/user/replyApi.ts";

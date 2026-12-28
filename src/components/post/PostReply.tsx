@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Reply } from "../../types/reply.type.ts";
 import replyApi from "../../api/user/replyApi.ts";
-import { EmptyMessage, ReplyContainer, ReplyList, ReplyTitle } from "../../styles/replyStyles.tsx";
+import { EmptyMessage, ReplyContainer, ReplyList, ReplyTitle } from "../../styles/ReplyStyles.tsx";
 import { LuMessageSquare } from "react-icons/lu";
 import ReplyForm from "./reply/ReplyForm.tsx";
 import ReplyItem from "./reply/ReplyItem.tsx";

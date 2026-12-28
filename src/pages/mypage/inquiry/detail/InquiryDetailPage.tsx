@@ -12,7 +12,7 @@ import {
 import { AdminButtonGroup } from "../../../../styles/AdminStyles.tsx";
 import Button from "../../../../components/common/button/Button.tsx";
 import type { Inquiry } from "../../../../types/inquiry.type.ts";
-import { AnswerBox, AnswerHeader } from "../../../../styles/inquiryStyles.tsx";
+import { AnswerBox, AnswerHeader } from "../../../../styles/InquiryStyles.tsx";
 
 function InquiryDetailPage() {
     const { id } = useParams<{ id: string }>();
