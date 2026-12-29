@@ -83,13 +83,12 @@ function AdminNoticeDetailPage() {
                     <Button
                         color={"warning"}
                         variant={"contained"}
-                        onClick={() => navigate(`/admin/notice/create`)}>
+                        onClick={() => navigate(`/admin/notice/update/${id}`)}>
                         수정
                     </Button>
                     <Button color={"error"} variant={"contained"} onClick={onDelete}>
                         삭제
                     </Button>
-
                 </AdminButtonGroup>
             </DetailWrapper>
         </PostContainer>

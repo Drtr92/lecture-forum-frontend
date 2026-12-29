@@ -57,16 +57,18 @@ function AdminNoticeCreatePage() {
                 <TextareaGroup
                     label={"공지 (본문)"}
                     id={"content"}
-                    placeholder={
-                        "회원님들께 공지할 내용을 꼼꼼히 확인하여 작성해 주세요."
-                    }
+                    placeholder={"회원님들께 공지할 내용을 꼼꼼히 확인하여 작성해 주세요."}
                     errorMessage={errors.content?.message}
                     registerObj={register("content")}
                 />
                 <FormDivider />
 
                 <AdminButtonGroup $align={"right"}>
-                    <Button color={"primary"} variant={"text"} onClick={() => navigate(-1)}>
+                    <Button
+                        type={"button"}
+                        color={"primary"}
+                        variant={"text"}
+                        onClick={() => navigate(-1)}>
                         취소
                     </Button>
                     <Button

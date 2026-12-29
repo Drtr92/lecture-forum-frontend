@@ -79,7 +79,11 @@ function AdminNoticeCreatePage() {
                 <FormDivider />
 
                 <AdminButtonGroup $align={"right"}>
-                    <Button color={"primary"} variant={"text"} onClick={() => navigate(-1)}>
+                    <Button
+                        type={"button"}
+                        color={"primary"}
+                        variant={"text"}
+                        onClick={() => navigate(-1)}>
                         취소
                     </Button>
                     <Button
@@ -87,7 +91,7 @@ function AdminNoticeCreatePage() {
                         variant={"contained"}
                         type={"submit"}
                         disabled={isSubmitting}>
-                        등록
+                        수정
                     </Button>
                 </AdminButtonGroup>
             </FormWrapper>

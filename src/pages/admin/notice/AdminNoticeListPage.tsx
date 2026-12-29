@@ -71,7 +71,7 @@ function AdminNoticeListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/notice/${item.id}`}>{item.title}</Link>
+                                    <Link to={`/admin/notice/${item.id}`}>{item.title}</Link>
                                 </BoardTd>
                                 <BoardTd>
                                     {new Date(item.createdAt).toLocaleString("ko-KR", {
