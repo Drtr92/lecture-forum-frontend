@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import type { Notice } from "../../types/notice.type.ts";
 import noticeApi from "../../api/user/noticeApi.ts";
 import { BoardTable, BoardTd, BoardTh, BoardWrapper, PostContainer, PostPageHeader, PostTitle } from "../../styles/PostStyles.tsx";
-import Button from "../../components/common/button/Button.tsx";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
 
 
@@ -40,15 +39,8 @@ function NoticeListPage() {
         <PostContainer>
             <PostPageHeader>
                 <PostTitle>
-                    톡톡 공지 <small>{total}개</small>
+                    톡톡 공지 <small>총 {total}개의 공지</small>
                 </PostTitle>
-                <Button
-                    color={"primary"}
-                    variant={"contained"}
-                    as={Link}
-                    to={`/notice/create`}>
-                    글쓰기
-                </Button>
             </PostPageHeader>
 
             <BoardWrapper>
@@ -71,7 +63,7 @@ function NoticeListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>
+                                    <Link to={`/notice/${item.id}`}>
                                         {item.title}
                                     </Link>
                                 </BoardTd>

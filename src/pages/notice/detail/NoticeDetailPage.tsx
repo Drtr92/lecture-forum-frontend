@@ -1,11 +1,10 @@
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Notice } from "../../../types/notice.type.ts";
 import noticeApi from "../../../api/user/noticeApi.ts";
 import { DetailContent, DetailHeader, DetailWrapper, PostContainer, PostInfo, PostTitle } from "../../../styles/PostStyles.tsx";
 import { AdminButtonGroup } from "../../../styles/AdminStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
-
 
 function NoticeListPage() {
     const { id } = useParams<{ id: string }>();
@@ -13,7 +12,7 @@ function NoticeListPage() {
 
     const [notice, setNotice] = useState<Notice | null>(null);
 
-    const loadNotice = async () => {
+    const loadNotice = useCallback(async () => {
         const parseId = Number(id);
         if (isNaN(parseId)) return;
         try {
@@ -23,7 +22,7 @@ function NoticeListPage() {
             console.error(error);
             alert("공지문을 불러오는데 실패했습니다.");
         }
-    };
+    },[id]);
 
     useEffect(() => {
         loadNotice().then(() => {});
@@ -67,7 +66,6 @@ function NoticeListPage() {
                         목록으로
                     </Button>
                 </AdminButtonGroup>
-
             </DetailWrapper>
         </PostContainer>
     );
