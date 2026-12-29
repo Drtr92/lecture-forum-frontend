@@ -1,18 +1,28 @@
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Notice } from "../../types/notice.type.ts";
 import noticeApi from "../../api/user/noticeApi.ts";
-import { BoardTable, BoardTd, BoardTh, BoardWrapper, PostContainer, PostPageHeader, PostTitle } from "../../styles/PostStyles.tsx";
+import {
+    BoardTable,
+    BoardTd,
+    BoardTh,
+    BoardWrapper,
+    PostContainer,
+    PostPageHeader,
+    PostTitle,
+} from "../../styles/PostStyles.tsx";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
-
+import Button from "../../components/common/button/Button.tsx";
 
 function NoticeListPage() {
+    const location = useLocation(); // 위치(URL)을 꺼내올 수 있도록 하는 함수
     const [searchParams, setSearchParams] = useSearchParams();
     const page = Number(searchParams.get("page")) || 1;
     const SIZE = 20;
 
     const [list, setList] = useState<Notice[]>([]);
     const [total, setTotal] = useState(0);
+    const isAdmin = location.pathname === "/admin/notice";
 
     useEffect(() => {
         const loadList = async () => {
@@ -41,6 +51,15 @@ function NoticeListPage() {
                 <PostTitle>
                     톡톡 공지 <small>총 {total}개의 공지</small>
                 </PostTitle>
+                {location.pathname === "/admin/notice" && (
+                    <Button
+                        color={"primary"}
+                        variant={"contained"}
+                        as={Link}
+                        to={`/admin/notice/create`}>
+                        글쓰기
+                    </Button>
+                )}
             </PostPageHeader>
 
             <BoardWrapper>
@@ -63,7 +82,12 @@ function NoticeListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/notice/${item.id}`}>
+                                    <Link
+                                        to={
+                                            isAdmin
+                                                ? `/admin/notice/${item.id}`
+                                                : `/notice/${item.id}`
+                                        }>
                                         {item.title}
                                     </Link>
                                 </BoardTd>

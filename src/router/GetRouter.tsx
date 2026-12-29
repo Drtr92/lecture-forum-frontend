@@ -27,8 +27,6 @@ import AdminInquiryListPage from "../pages/admin/inquiry/AdminInquiryListPage.ts
 import AdminInquiryDetailPage from "../pages/admin/inquiry/detail/AdminInquiryDetailPage.tsx";
 import NoticeListPage from "../pages/notice/NoticeListPage.tsx";
 import NoticeDetailPage from "../pages/notice/detail/NoticeDetailPage.tsx";
-import AdminNoticeListPage from "../pages/admin/notice/AdminNoticeListPage.tsx";
-import AdminNoticeDetailPage from "../pages/admin/notice/detail/AdminNoticeDetailPage.tsx";
 import AdminNoticeCreatePage from "../pages/admin/notice/create/AdminNoticeCreatePage.tsx";
 import AdminNoticeUpdatePage from "../pages/admin/notice/update/AdminNoticeUpdatePage.tsx";
 
@@ -169,10 +167,15 @@ const router = createBrowserRouter([
             {
                 path: "notice",
                 children: [
-                    { index: true, element: <AdminNoticeListPage /> },
-                    { path: ":id", element: <AdminNoticeDetailPage /> },
+                    { index: true, element: <NoticeListPage /> },
+                    {
+                        path: ":id",
+                        children: [
+                            { index: true, element: <NoticeDetailPage /> },
+                            { path: "update", element: <AdminNoticeUpdatePage /> },
+                        ],
+                    },
                     { path: "create", element: <AdminNoticeCreatePage /> },
-                    { path: "update/:id", element: <AdminNoticeUpdatePage /> },
                 ],
             },
         ],
