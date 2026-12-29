@@ -12,7 +12,7 @@ import { useEffect } from "react";
 import noticeApi from "../../../../api/user/noticeApi.ts";
 
 
-function AdminNoticeCreatePage() {
+function AdminNoticeUpdatePage() {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
 
@@ -58,7 +58,7 @@ function AdminNoticeCreatePage() {
         <PostContainer>
             <PostPageHeader>
                 <PostTitle>
-                    공지 등록 <small>회원님들께 공지할 내용을 작성해 주세요.</small>
+                    공지 수정 <small>회원님들께 공지할 내용을 작성해 주세요.</small>
                 </PostTitle>
             </PostPageHeader>
             <FormWrapper onSubmit={handleSubmit(onSubmit)}>
@@ -99,4 +99,4 @@ function AdminNoticeCreatePage() {
     );
 }
 
-export default AdminNoticeCreatePage;
+export default AdminNoticeUpdatePage;
