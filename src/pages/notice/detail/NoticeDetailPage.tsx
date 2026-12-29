@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useCallback, useEffect, useState } from "react";
 import type { Notice } from "../../../types/notice.type.ts";
 import noticeApi from "../../../api/user/noticeApi.ts";
@@ -37,6 +37,7 @@ function NoticeListPage() {
     }, [id]);
 
     useEffect(() => {
+        //eslint-disable-next-line
         loadNotice().then(() => {});
     }, [id]);
 
@@ -87,7 +88,6 @@ function NoticeListPage() {
                         <>
                             <Button
                                 color={"warning"}
-                                as={Link}
                                 variant={"contained"}
                                 onClick={() => navigate(`/admin/notice/${id}/update/`)}>
                                 수정
