@@ -29,6 +29,7 @@ import NoticeListPage from "../pages/notice/NoticeListPage.tsx";
 import NoticeDetailPage from "../pages/notice/detail/NoticeDetailPage.tsx";
 import AdminNoticeCreatePage from "../pages/admin/notice/create/AdminNoticeCreatePage.tsx";
 import AdminNoticeUpdatePage from "../pages/admin/notice/update/AdminNoticeUpdatePage.tsx";
+import AdminDashboard from "../pages/admin/AdminDashboard.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서는 "로더(loader)" 라는 기능을 제공함
@@ -141,6 +142,7 @@ const router = createBrowserRouter([
         loader: adminLoader,
         element: <AdminLayout />,
         children: [
+            { index: true, element: <AdminDashboard />},
             {
                 path: "category",
                 children: [

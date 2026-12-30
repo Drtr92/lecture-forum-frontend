@@ -12,11 +12,11 @@ const createPost = async (input: CreatePostInputType): Promise<Post> => {
 };
 
 const fetchPostList = async (
-    categoryId: number | undefined,
     page: number,
     size: number,
+    categoryId?: number,
 ): Promise<PaginationResponseType<Post>> => {
-    const response = await axiosInstance.get("/post", { params: { categoryId, page, size } });
+    const response = await axiosInstance.get("/post", { params: { page, size, categoryId } });
     return response.data.data;
 };
 
