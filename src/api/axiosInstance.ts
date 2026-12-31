@@ -65,7 +65,7 @@ api.interceptors.response.use(response => {
             // redirect("");    -> 순수 Javascript가 제공하는 기능
             // window에 접근해서 제공되는 기능을 이용해야 함
             // 여기에서 이야기하는 window는 이 프로그램이 구동 중인 웹브라우저를 뜻함
-            window.location.replace("/auth/login");
+            window.location.replace("/auth/signin");
         }
     }
     // axios를 사용할 때에는 호출부에는 try-catch가 존재하고

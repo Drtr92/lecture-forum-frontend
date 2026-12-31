@@ -74,7 +74,7 @@ const userLoader = () => {
     const { isLoggedIn } = useAuthStore.getState();
 
     if (!isLoggedIn) {
-        return redirect("/auth/login");
+        return redirect("/auth/signin");
     }
 
     // 로그인이 안 되어져 있다면 통과해야 함

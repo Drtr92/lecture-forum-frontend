@@ -2,9 +2,6 @@ import { useEffect, useState } from "react";
 import { RoleType, type User } from "../../types/user.type.ts";
 import type { Post } from "../../types/post.type.ts";
 import type { Inquiry } from "../../types/inquiry.type.ts";
-import adminUserApi from "../../api/admin/adminUserApi.ts";
-import postApi from "../../api/user/postApi.ts";
-import inquiryApi from "../../api/user/inquiryApi.ts";
 import {
     AdminContainer,
     AdminLoadingText,
@@ -18,8 +15,7 @@ import Card from "../../components/common/card/Card.tsx";
 import Button from "../../components/common/button/Button.tsx";
 import { Link } from "react-router";
 import Badge from "../../components/common/badge/Badge.tsx";
-
-const RECENT_SIZE = 5;
+import adminDashboardApi from "../../api/admin/adminDashboardApi.ts";
 
 function AdminDashboard() {
     // 최근 가입 사용자 목록   => adminUserApi.getUserList(page, size)
@@ -41,32 +37,14 @@ function AdminDashboard() {
     useEffect(() => {
         const loadDashboardData = async () => {
             try {
-                // Javascript는 태생적으로 자바스크립트 엔진에 일꾼(토큰)이 하나 뿐
-                // 그래서 다른 언어(C++, Go, Java 등)처럼 완벽한 멀티태스킹 - 병렬처리 - 은 불가능함
-                // 하지만 흉내는 내줄 수 있음 -> 기다리는 동안 다른 일을 처리하는 수준까지는
-                const [userResult, postResult, inquiryResult] = await Promise.allSettled([
-                    adminUserApi.fetchUserList(1, RECENT_SIZE),
-                    postApi.fetchPostList(1, RECENT_SIZE),
-                    inquiryApi.getInquiryList(1, RECENT_SIZE),
-                ]);
+                // // Javascript는 태생적으로 자바스크립트 엔진에 일꾼(토큰)이 하나 뿐
+                // // 그래서 다른 언어(C++, Go, Java 등)처럼 완벽한 멀티태스킹 - 병렬처리 - 은 불가능함
+                // // 하지만 흉내는 내줄 수 있음 -> 기다리는 동안 다른 일을 처리하는 수준까지는
 
-                if (userResult.status === "fulfilled") {
-                    setRecentUser(userResult.value.list);
-                } else {
-                    console.log("최근 가입 사용자 조회 실패:", userResult.reason);
-                }
-
-                if (postResult.status === "fulfilled") {
-                    setRecentPost(postResult.value.list);
-                } else {
-                    console.log("최근 등록 게시글 조회 실패:", postResult.reason);
-                }
-
-                if (inquiryResult.status === "fulfilled") {
-                    setRecentInquiry(inquiryResult.value.list);
-                } else {
-                    console.log("최근 1:1 문의 게시글 조회 실패:", inquiryResult.reason);
-                }
+                const result = await adminDashboardApi.getDashboard();
+                setRecentUser(result.userResult);
+                setRecentPost(result.postResult);
+                setRecentInquiry(result.inquiryResult);
             } catch (error) {
                 console.log(error);
                 alert("최근 정보를 불러오는데 실패했습니다.");
@@ -74,7 +52,6 @@ function AdminDashboard() {
                 setIsLoading(false);
             }
         };
-
         loadDashboardData().then(() => {});
     }, []);
 
